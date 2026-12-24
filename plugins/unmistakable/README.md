@@ -1,8 +1,27 @@
 # Unmistakable
 
+<img src="assets/logo.png" alt="Unmistakable logo" width="96" height="96">
+
 Anti-slop frontend design, one graphic language for icons and micrographics, living HTML design systems and 1-page A4 brand books, production hardening, and Technical SEO + AI GEO (Generative Engine Optimization) for Claude Code.
 
 Works across React, Next.js, Vue, Nuxt, SvelteKit, Astro, Angular, Solid, Web Components, Tailwind CSS, and plain HTML/CSS.
+
+## What it does
+
+A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 57-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
+
+## How to test it
+
+1. In Claude Code, install the plugin, then try: `/unmistakable build the pricing page`
+2. Then: `/unmistakable deslop src/app/page.tsx` (or `/unmistakable audit`)
+3. Optional offline scanner from the main repository (Python 3.8+, standard library only):
+
+```bash
+python3 scripts/detect_slop.py src/
+python3 scripts/detect_slop.py src/ --fail-on P1
+```
+
+This Claude plugin package is instructions only. The scanner scripts live in the [Unmistakable GitHub repository](https://github.com/AntonioCardenas/unmistakable).
 
 ## What this plugin provides
 

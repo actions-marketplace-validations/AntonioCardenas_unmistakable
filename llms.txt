@@ -14,7 +14,7 @@ Works with Claude Code, Cursor, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf,
 ## Docs
 
 - [SKILL.md](https://github.com/AntonioCardenas/unmistakable/blob/main/SKILL.md): router, 8 standing rules, Visitor Modes, and build, system, and audit workflows
-- [README](https://github.com/AntonioCardenas/unmistakable/blob/main/README.md): overview, before/after, install, scanner, GitHub Action, commands, FAQ
+- [README](https://github.com/AntonioCardenas/unmistakable/blob/main/README.md): what it does, how to test it, overview, before/after, install, scanner, GitHub Action, commands, FAQ
 - [Anti-patterns catalog](https://github.com/AntonioCardenas/unmistakable/blob/main/references/anti-patterns.md): every AI tell with why it reads as default, the fix, the rule ID, and the 60-second slop review
 - [Micrographics](https://github.com/AntonioCardenas/unmistakable/blob/main/references/micrographics.md): one graphic language: the Graphic Language block for DESIGN.md, motifs derived from the product's world, icon system rules, micrographic tokens, spot art, generated-imagery prompt bases, and the belongs test
 - [Design patterns](https://github.com/AntonioCardenas/unmistakable/blob/main/references/agnostic-design-patterns.md): Visitor Modes, opening viewports, 3-tier CSS tokens, 2-family / 3-size type, motion, craft floor

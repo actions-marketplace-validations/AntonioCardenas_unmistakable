@@ -492,6 +492,44 @@ class UnmistakableSkillTests(unittest.TestCase):
                 top_50 = "\n".join(content.splitlines()[:50])
                 self.assertIn("## Contents", top_50, f"ST5: {md_file.name} > 100 lines must open with ## Contents")
 
+    def test_plugin_packaging_ships_the_skill_and_scanner(self) -> None:
+        plugin_skill = REPO_ROOT / "skills" / "unmistakable"
+        self.assertTrue((plugin_skill / "SKILL.md").is_file())
+        pairs = [
+            (REPO_ROOT / "SKILL.md", plugin_skill / "SKILL.md"),
+            (REPO_ROOT / "README.es.md", plugin_skill / "README.es.md"),
+            (REPO_ROOT / "assets" / "design-system-template.html", plugin_skill / "assets" / "design-system-template.html"),
+            (REPO_ROOT / "assets" / "brand-book-a4-template.html", plugin_skill / "assets" / "brand-book-a4-template.html"),
+        ]
+        for src_dir, dest_dir in (
+            (REPO_ROOT / "references", plugin_skill / "references"),
+            (REPO_ROOT / "scripts", plugin_skill / "scripts"),
+        ):
+            for src in sorted(src_dir.iterdir()):
+                if src.is_file():
+                    pairs.append((src, dest_dir / src.name))
+        for src, dest in pairs:
+            self.assertTrue(dest.is_file(), f"Plugin skill is missing {dest.relative_to(REPO_ROOT)}")
+            self.assertEqual(src.read_bytes(), dest.read_bytes(), f"{dest.relative_to(REPO_ROOT)} drifted from {src.relative_to(REPO_ROOT)}")
+
+        manifests = [
+            REPO_ROOT / "plugin.json",
+            REPO_ROOT / ".grok-plugin" / "plugin.json",
+            REPO_ROOT / ".grok-plugin" / "marketplace.json",
+            REPO_ROOT / ".cursor-plugin" / "plugin.json",
+            REPO_ROOT / ".claude-plugin" / "plugin.json",
+        ]
+        for path in manifests:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["name"], "unmistakable")
+
+        agent_plugin = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(agent_plugin["$schema"], "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json")
+        cursor_plugin = json.loads((REPO_ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(cursor_plugin["logo"], "assets/logo.svg")
+        self.assertTrue((REPO_ROOT / "assets" / "logo.svg").is_file())
+        self.assertTrue((REPO_ROOT / "assets" / "logo.png").is_file())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

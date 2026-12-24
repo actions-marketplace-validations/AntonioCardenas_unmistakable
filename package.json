@@ -23,6 +23,7 @@
   },
   "files": [
     "SKILL.md",
+    "plugin.json",
     "README.md",
     "README.es.md",
     "LICENSE",
@@ -32,6 +33,7 @@
     "assets/",
     "references/",
     "scripts/",
+    "skills/",
     "action.yml"
   ],
   "keywords": [

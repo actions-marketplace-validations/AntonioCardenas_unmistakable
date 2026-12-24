@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="Logo de Unmistakable" width="96" height="96">
+
 # Unmistakable
 
 **Deja de publicar AI slop.**<br>
@@ -19,6 +21,22 @@ Funciona con **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHu
 ![Lámina de comparación dibujada a mano sobre papel milimetrado. Panel izquierdo, Default slop, 55 hallazgos: hero 50/50 con píldora, dos botones píldora y tres tarjetas con icono, tachados en rojo. Panel derecho, Unmistakable, 0 hallazgos: jerarquía tipográfica, corte técnico con cotas y tabla de especificaciones.](assets/before-after.png)
 
 <sub><strong>Sin Unmistakable vs. Con Unmistakable (Without Unmistakable vs. With Unmistakable):</strong> Ilustración de las dos páginas de <a href="evals/fixtures/">evals/fixtures/</a>: mismo producto y mismos datos, construidos como lo hace un agente por defecto (55 hallazgos) y con esta skill (0 hallazgos). Los conteos son reales; ejecuta el escáner en ambas.</sub>
+
+## Qué hace
+
+Una skill de diseño que aleja a los agentes de código de la UI genérica con aspecto de IA: nada de degradados morados, brillos ni tarjetas de vidrio. También incluye un escáner offline de 57 reglas que marca el AI slop en tu código antes de publicar. MIT, sin clave de API y sin red.
+
+## Cómo probarlo
+
+1. En tu proyecto, ejecuta: `npx skills add AntonioCardenas/unmistakable`
+2. En el chat del agente de Cursor, prueba: `/unmistakable build the pricing page`
+3. Luego: `/unmistakable deslop src/app/page.tsx` (o `/unmistakable audit`)
+4. Escáner offline, desde la raíz del repo (Python 3.8+, solo librería estándar):
+
+```bash
+python3 scripts/detect_slop.py src/
+python3 scripts/detect_slop.py src/ --fail-on P1
+```
 
 ## Por qué existe
 

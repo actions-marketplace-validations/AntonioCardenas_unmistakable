@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unmistakable",
+  "version": "1.2.1",
+  "description": "Anti-slop frontend design skill for coding agents, with a 57-rule offline scanner that flags AI slop before you ship.",
+  "author": {
+    "name": "Antonio Cardenas",
+    "url": "https://github.com/AntonioCardenas"
+  },
+  "homepage": "https://github.com/AntonioCardenas/unmistakable",
+  "repository": "https://github.com/AntonioCardenas/unmistakable",
+  "license": "MIT",
+  "keywords": [
+    "unmistakable",
+    "anti-slop",
+    "ai-slop",
+    "frontend-design",
+    "design-system",
+    "sarif"
+  ]
+}

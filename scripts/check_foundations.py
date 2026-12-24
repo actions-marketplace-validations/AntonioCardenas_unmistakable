@@ -186,13 +186,16 @@ def evaluate_foundations(root_str: str) -> Dict[str, object]:
 
     files = walk_repo(root)
     rel_map = {f.relative_to(root).as_posix(): f for f in files}
+    def is_bundled_asset(rel: str) -> bool:
+        return rel.startswith("assets/") or "/assets/" in rel
+
     ui_files = [
         f for rel, f in rel_map.items()
-        if f.suffix.lower() in UI_CODE_EXTS and not rel.startswith("assets/")
+        if f.suffix.lower() in UI_CODE_EXTS and not is_bundled_asset(rel)
     ]
     style_files = [
         f for rel, f in rel_map.items()
-        if f.suffix.lower() in {".css", ".scss"} and not rel.startswith("assets/")
+        if f.suffix.lower() in {".css", ".scss"} and not is_bundled_asset(rel)
     ]
     is_web_app = len(ui_files) > 0
 

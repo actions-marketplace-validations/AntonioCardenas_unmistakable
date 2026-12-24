@@ -14,6 +14,7 @@ Contributions that sharpen deterministic rules, catch new AI tells, cut false po
 3. Add a positive test **and** a false-positive guard in `evals/test_unmistakable.py`. If the tell appears in typical generated pages, add it to `evals/fixtures/slop-landing.html` and keep `evals/fixtures/unmistakable-landing.html` at zero findings.
 4. Document the rule in the catalog table in `references/commands-and-audit-rubric.md` and in the matching section of `references/anti-patterns.md`.
 5. Update the rule count wherever it appears (`README.md`, `README.es.md`, `SKILL.md`, `llms.txt`, `llms-full.txt`, plugin manifests, `action.yml`). The test suite fails if `RULES` and the expected count disagree.
+6. Copy the updated `SKILL.md`, `references/`, and `scripts/` into `skills/unmistakable/`. The test suite fails if that plugin skill drifts from the repository root.
 
 ## Authoring standards (`skill-creator-plus` aligned)
 
